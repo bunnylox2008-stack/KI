@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>Bunny AI</title>
+<style>
+:root{color-scheme:dark;--bg:#050507;--panel:#111116;--line:#282832;--purple:#a98bff;--muted:#a3a0b0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 34%,#171222 0%,#09080e 36%,var(--bg) 72%);color:#f7f5ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh}
+.app{min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);max-width:760px;margin:auto}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{font-weight:750;letter-spacing:.4px}.brand span{color:var(--purple)}
+.status{font-size:12px;color:#b9b3c9;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;background:#8be0b0;border-radius:50%;box-shadow:0 0 10px #8be0b0}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;padding:12px 0}
+.bunny-wrap{width:min(54vw,250px);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.glow{position:absolute;inset:14%;border-radius:50%;background:#a98bff1a;filter:blur(28px)}
+.bunny{width:100%;height:100%;position:relative;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 24px #a98bff25)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ear{position:absolute;top:3%;width:26%;height:53%;background:linear-gradient(145deg,#f4eaff,#c6b3ee);border:2px solid #fff9;border-radius:55% 55% 42% 42%;z-index:1}
+.ear.left{left:20%;transform:rotate(-15deg)}.ear.right{right:20%;transform:rotate(15deg)}
+.ear:after{content:"";position:absolute;inset:12% 25%;border-radius:50%;background:linear-gradient(#e9a9c8,#b783d2)}
+.head{position:absolute;z-index:2;width:76%;height:65%;left:12%;top:30%;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#fffaff,#d7c9f0 70%,#bca8df);box-shadow:inset -10px -12px 24px #8e75b433,inset 8px 8px 18px #fff}
+.eye{position:absolute;top:43%;width:6%;height:9%;border-radius:50%;background:#292039}
+.eye.left{left:29%}.eye.right{right:29%}
+.nose{position:absolute;top:57%;left:47%;width:6%;height:4%;border-radius:50% 50% 60% 60%;background:#b978aa}
+.mouth{position:absolute;top:61%;left:46%;width:8%;height:5%;border-bottom:2px solid #6c567d;border-radius:0 0 50% 50%}
+.cheek{position:absolute;top:56%;width:14%;height:7%;border-radius:50%;background:#ef9cc355;filter:blur(5px)}
+.cheek.left{left:15%}.cheek.right{right:15%}
+.greeting{text-align:center;margin-top:8px}.greeting h1{font-size:25px;margin:0 0 7px}.greeting p{color:var(--muted);font-size:14px;margin:0}
+.chat{border:1px solid var(--line);background:#0d0c12eF;border-radius:22px;padding:12px;margin:12px 0 10px;box-shadow:0 12px 40px #0007}
+.messages{height:clamp(110px,22svh,210px);overflow:auto;display:flex;flex-direction:column;gap:9px;padding:2px 2px 10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:#1a1723;border:1px solid #30283e}
+.msg.user{align-self:flex-end;background:#7656b8;color:white}
+.composer{display:flex;gap:8px;align-items:center}
+input{min-width:0;flex:1;background:#17151e;color:white;border:1px solid #35313e;border-radius:15px;padding:14px;font-size:16px;outline:none}
+input:focus{border-color:var(--purple)}
+button{border:0;border-radius:14px;background:var(--purple);color:#100c19;font-weight:700;padding:12px 14px;font-size:14px;min-height:46px}
+button.secondary{background:#24212d;color:#eee9ff;border:1px solid #3b3548}
+.actions{display:flex;gap:8px;margin-top:9px}.actions button{flex:1}
+footer{text-align:center;color:#777382;font-size:11px;padding:5px 0 12px}
+.small{font-size:11px;color:#898394;margin-top:8px;text-align:center}
+@media(min-height:850px){main{padding-top:25px;padding-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">BUNNY <span>AI</span></div><div class="status"><i class="dot"></i> bereit</div></header>
+<main>
+  <div class="bunny-wrap" aria-label="Bunny, dein KI-Begleiter">
+    <div class="glow"></div>
+    <div class="bunny">
+      <div class="ear left"></div><div class="ear right"></div>
+      <div class="head"><div class="eye left"></div><div class="eye right"></div><div class="cheek left"></div><div class="cheek right"></div><div class="nose"></div><div class="mouth"></div></div>
+    </div>
+  </div>
+  <div class="greeting"><h1>Hey, ich bin Bunny.</h1><p>Was möchtest du heute wissen?</p></div>
+</main>
+<section class="chat" aria-label="Chat">
+  <div class="messages" id="messages" aria-live="polite">
+    <div class="msg bot">Hallo! 🐰 Ich bin dein Bunny-AI-Prototyp. Schreib mir etwas oder probiere den Sprachmodus aus.</div>
+  </div>
+  <form class="composer" id="form">
+    <input id="prompt" autocomplete="off" placeholder="Schreib Bunny eine Nachricht …" aria-label="Nachricht">
+    <button type="submit">Senden</button>
+  </form>
+  <div class="actions">
+    <button class="secondary" id="voice">🎙️ Sprechen</button>
+    <button class="secondary" id="stop">■ Stimme stoppen</button>
+  </div>
+  <div class="small" id="voiceInfo">Demo-Modus – echte KI wird später verbunden.</div>
+</section>
+<footer>Deine Nachrichten bleiben zunächst auf diesem Browser gespeichert.</footer>
+</div>
+<script>
+const messages=document.getElementById('messages');
+const input=document.getElementById('prompt');
+const voiceInfo=document.getElementById('voiceInfo');
+const historyKey='bunny_ai_chat_v03';
+function add(text,who,save=true){
+  const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;
+  if(save){const arr=JSON.parse(localStorage.getItem(historyKey)||'[]');arr.push({text,who});localStorage.setItem(historyKey,JSON.stringify(arr.slice(-80)));}
+}
+function demoReply(text){
+  const t=text.toLowerCase();
+  if(/löschen|datei|einstellung|öffnen|schließen|app|kalender|nachricht senden/.test(t))
+    return 'Das klingt nach einer Aktion auf deinem iPad. Im Modus „limited“ führe ich nichts heimlich aus. Dieser Prototyp kann andere Apps noch nicht steuern. Später kann ich dir sichere, erlaubnisbasierte Schritte vorschlagen.';
+  if(/hallo|hey|hi\b/.test(t)) return 'Hey! 🐰 Schön, dass du da bist. Was liegt dir auf dem Herzen?';
+  if(/wer bist du|was bist du/.test(t)) return 'Ich bin Bunny – deine persönliche KI-Oberfläche. Im Moment laufe ich noch im Demo-Modus; die echte KI-Verbindung richten wir als Nächstes ein.';
+  if(/gedächtnis|merken|erinner/.test(t)) return 'Aktuell speichere ich den Chat lokal in diesem Browser. Ein richtiges Langzeitgedächtnis mit Profil und auswählbaren Erinnerungen bauen wir später sicher dazu.';
+  return 'Ich habe deine Nachricht erhalten. 🐰 Im Moment bin ich noch im Demo-Modus und kann deshalb keine echte KI-Antwort erzeugen. Als nächsten Schritt verbinden wir Bunny mit einem KI-Server.';
+}
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const text=input.value.trim();if(!text)return;
+  add(text,'user');input.value='';setTimeout(()=>add(demoReply(text),'bot'),250);
+});
+const saved=JSON.parse(localStorage.getItem(historyKey)||'[]');
+if(saved.length){messages.innerHTML='';saved.forEach(m=>{const el=document.createElement('div');el.className='msg '+m.who;el.textContent=m.text;messages.appendChild(el);});messages.scrollTop=messages.scrollHeight;}
+document.getElementById('stop').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();});
+function speak(text){if(!('speechSynthesis'in window)){voiceInfo.textContent='Sprachausgabe wird von diesem Browser nicht unterstützt.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';speechSynthesis.speak(u);}
+document.getElementById('voice').addEventListener('click',()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){voiceInfo.textContent='Spracherkennung ist in diesem Browser nicht verfügbar. Du kannst weiterhin tippen.';return;}
+  const rec=new SR();rec.lang='de-DE';rec.interimResults=false;rec.maxAlternatives=1;
+  voiceInfo.textContent='Ich höre zu … Bitte erlaube den Mikrofonzugriff.';
+  rec.onresult=e=>{const said=e.results[0][0].transcript;input.value=said;voiceInfo.textContent='Erkannt: '+said;document.getElementById('form').requestSubmit();};
+  rec.onerror=e=>{voiceInfo.textContent='Mikrofon/Spracherkennung: '+e.error;};
+  rec.onend=()=>{if(voiceInfo.textContent==='Ich höre zu … Bitte erlaube den Mikrofonzugriff.')voiceInfo.textContent='Sprachaufnahme beendet.';};
+  try{rec.start();}catch(err){voiceInfo.textContent='Sprachaufnahme konnte nicht gestartet werden.';}
+});
+</script>
+</body>
+</html>
